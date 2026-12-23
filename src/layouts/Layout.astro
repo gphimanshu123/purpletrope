@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import ProjectCta from '../components/ProjectCta.astro';
 import Footer from '../components/Footer.astro';
+import Copyright from '../components/Copyright.astro';
 
 export interface Props {
 	title?: string;
@@ -26,8 +27,9 @@ const { title = "Purple Trope" } = Astro.props;
 	<body>
 		<Header />
 		<slot />
-		<ProjectCta />
 		<Footer />
+		<ProjectCta />
+		<Copyright />
 	</body>
 </html>
 
