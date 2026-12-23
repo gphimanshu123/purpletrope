@@ -68,14 +68,18 @@ import sketch from '../assets/home/meet-the-artist.png';
 
 	.MeetHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+	/* Phones keep the picture's side-by-side layout, with larger lettering. */
 	@media (max-width: 768px) {
-		.MeetPanel { grid-template-columns: 1fr; }
-		.MeetText { padding: 32px 0 20px; }
-		.MeetTitle { width: 76%; }
-		.MeetText .MeetLine { width: 76%; margin: 6px 12% 10px 0; }
-		.MeetLead { width: 60%; }
-		.MeetText .MeetAbout { width: 80%; margin: 20px 0 24px; }
-		.MeetButton { width: 92%; }
-		.MeetFigure { width: min(52%, 230px); }
+		.MeetArtist { padding: 24px 12px 32px; }
+		.MeetPanel { grid-template-columns: 66% 1fr; border-width: 2px; }
+		.MeetText { padding: 16px 0 18px 2%; }
+		.MeetTitle { width: 86%; }
+		.MeetText .MeetLine { width: 84%; margin: 1.5% 10% 3.5% 0; }
+		.MeetLead { width: 72%; }
+		.MeetText .MeetAbout { width: 88%; margin: 5.5% 0 7.5%; }
+		.MeetButton { width: 95%; }
+		/* A finger-sized tap area around the thin button */
+		.MeetButton::after { content: ""; position: absolute; inset: -10px 0; }
+		.MeetFigure { width: 90%; margin: 10px 0 -8px; }
 	}
 </style>
