@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ProjectCta from '../components/ProjectCta.astro';
@@ -18,7 +18,7 @@ const muralCards = await Promise.all(
 <Layout title="Work · Purple Trope">
 	<main class="pt-page">
 		<section class="WorkHero">
-			<Image src={hero.image} alt={hero.alt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+			<Picture formats={['avif']} fallbackFormat="webp" src={hero.image} alt={hero.alt} widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
 			<p class="WorkHeroLabel"><strong>{hero.title}</strong>{hero.place}</p>
 		</section>
 
@@ -38,7 +38,7 @@ const muralCards = await Promise.all(
 				{muralCards.map((mural) => (
 					<li>
 						<button type="button" data-lightbox={mural.full} data-alt={mural.alt} data-caption={mural.title}>
-							<Image src={mural.image} alt={mural.alt} widths={[500, 900, 1400]} sizes="(max-width: 768px) 92vw, 46vw" />
+							<Picture formats={['avif']} fallbackFormat="webp" src={mural.image} alt={mural.alt} widths={[500, 800, 1100, 1400]} sizes="(max-width: 768px) 92vw, 46vw" />
 						</button>
 						<h3>{mural.title}</h3>
 						<p>{mural.size} | {mural.place}<br />{mural.type}</p>

@@ -90,3 +90,8 @@
 	outline: 3px solid var(--pt-purple);
 	outline-offset: 3px;
 }
+
+/* The wrappers that offer AVIF and WebP versions shouldn't affect layout. */
+picture {
+  display: contents;
+}

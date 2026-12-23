@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { shopCategories } from '../../data/shop';
 ---
@@ -13,7 +13,7 @@ import { shopCategories } from '../../data/shop';
 				<li>
 					<a href={`/shop/${category.slug}`}>
 						<span class="ShopNote">{category.note}</span>
-						<Image src={category.cover} alt={category.coverAlt} widths={[400, 700]} sizes="(max-width: 768px) 90vw, 30vw" loading="eager" />
+						<Picture formats={['avif']} fallbackFormat="webp" src={category.cover} alt={category.coverAlt} widths={[400, 700]} sizes="(max-width: 768px) 90vw, 30vw" loading="eager" />
 						<span class="ShopName">{category.name}</span>
 					</a>
 				</li>

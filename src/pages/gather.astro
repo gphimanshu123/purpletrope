@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { gatherEvents } from '../data/gather';
@@ -37,7 +37,7 @@ const events = await Promise.all(
 					<div class="EventImages">
 						{event.images.map((image) => (
 							<button type="button" data-lightbox={image.full} data-alt={image.alt} data-caption={event.title}>
-								<Image src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(max-width: 900px) 92vw, 50vw" />
+								<Picture formats={['avif']} fallbackFormat="webp" src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(max-width: 900px) 92vw, 50vw" />
 							</button>
 						))}
 					</div>

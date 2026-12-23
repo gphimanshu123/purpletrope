@@ -1,23 +1,37 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import HeroTiltedLinks from '../components/HeroTiltedLinks';
 import MeetTheArtist from '../components/MeetTheArtist.astro';
 import heroArt from '../assets/home/hero-art.png';
+import heroArtPhone from '../assets/home/hero-art-phone.png';
+
+// Phones get their own tall artwork; everything wider gets the landscape one.
+// Each comes as AVIF, with WebP for older browsers.
+const wide = { src: heroArt, widths: [1000, 1600, 2200, 3000] };
+const wideAvif = await getImage({ ...wide, format: 'avif', quality: 65 });
+const wideWebp = await getImage({ ...wide, format: 'webp', quality: 85 });
+const phoneAvif = await getImage({ src: heroArtPhone, format: 'avif', quality: 70 });
+const phoneWebp = await getImage({ src: heroArtPhone, format: 'webp', quality: 90 });
 ---
 
 <Layout title="Purple Trope - Fresh Perspectives">
 	<section class="hero-stage">
 		<div class="hero-stage__artwork">
-			<Image
-				src={heroArt}
-				alt="Black and white line artwork of a face in profile with brushes and pencils for hair, flowing ribbons, a camera, headphones and piano keys"
-				widths={[1000, 1600, 2200, 3000]}
-				sizes="(max-width: 768px) 180vw, 100vw"
-				quality={85}
-				loading="eager"
-				fetchpriority="high"
-			/>
+			<picture>
+				<source media="(max-width: 640px)" type="image/avif" srcset={phoneAvif.src} width="756" height="1344" />
+				<source media="(max-width: 640px)" type="image/webp" srcset={phoneWebp.src} width="756" height="1344" />
+				<source type="image/avif" srcset={wideAvif.srcSet.attribute} sizes="100vw" />
+				<img
+					src={wideWebp.src}
+					srcset={wideWebp.srcSet.attribute}
+					sizes="100vw"
+					width="3000"
+					height="2000"
+					alt="Black and white line artwork of brushes, pencils, flowing ribbons, a camera, headphones and piano keys"
+					fetchpriority="high"
+				/>
+			</picture>
 			<HeroTiltedLinks />
 		</div>
 	</section>
@@ -44,12 +58,8 @@ import heroArt from '../assets/home/hero-art.png';
 		.hero-stage { padding-top: 90px; }
 	}
 
-	/* Phones show the face, brushes and magnifying ring large enough to read. */
-	@media (max-width: 768px) {
-		.hero-stage__artwork img {
-			height: 120vw;
-			object-fit: cover;
-			object-position: left center;
-		}
+	/* On phones the artwork starts level with the top of the logo. */
+	@media (max-width: 640px) {
+		.hero-stage { padding-top: 10px; }
 	}
 </style>

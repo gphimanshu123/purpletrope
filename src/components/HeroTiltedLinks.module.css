@@ -57,6 +57,26 @@
   position: relative;
 }
 
+/* White buttons with the purple of the Meet the Artist banner; solid purple
+   when hovered or focused. */
+.link .linkBadge {
+  --badge-bg: #ffffff;
+  --badge-color: #652b75;
+  --badge-border: #652b75;
+  --badge-shadow: 5px 5px 0 #652b75;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.link:hover .linkBadge,
+.link:focus-visible .linkBadge {
+  --badge-bg: #652b75;
+  --badge-color: #ffffff;
+  --badge-shadow: 5px 5px 0 #fbc926;
+}
+
 /* The links sit in the white gaps of the hero artwork, so they are placed
    in percentages of the picture. */
 .linkBackstage {
@@ -97,21 +117,24 @@
   }
 }
 
-/* Phones show the left part of the picture only. */
-@media (max-width: 768px) {
+/* Phones use the tall artwork, which has a clear white middle. */
+@media (max-width: 640px) {
+  .link .linkBadge {
+    font-size: 0.9rem;
+  }
+
   .linkBackstage {
-    top: 35%;
-    left: 45%;
+    top: 16%;
+    left: 9%;
   }
 
   .linkCollection {
-    top: 4%;
-    right: 3%;
-    left: auto;
+    top: 32%;
+    left: 32%;
   }
 
   .linkCraft {
-    top: 66%;
-    left: 60%;
+    top: 52.5%;
+    left: 45%;
   }
 }

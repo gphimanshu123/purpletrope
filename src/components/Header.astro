@@ -38,7 +38,7 @@ if (currentPath !== '/') {
 
 <header class="Header">
 	<div class="HeaderLogo" id="headerLogo">
-		<img src="/logo.png" alt="Purple Trope Logo" />
+		<img src="/logo.webp" alt="Purple Trope Logo" />
 	</div>
 </header>
 
@@ -209,6 +209,8 @@ if (currentPath !== '/') {
 		flex-direction: column;
 		width: 100%;
 		height: 100vh;
+		/* Only the part of the screen the browser's own bars leave visible. */
+		height: 100dvh;
 		justify-content: center;
 		gap: 0;
 	}
@@ -217,7 +219,7 @@ if (currentPath !== '/') {
 		position: relative;
 		display: flex;
 		align-items: center;
-		flex: 0 1 20vh;
+		flex: 0 1 20%;
 		min-height: 0;
 		width: 100%;
 		text-decoration: none;
@@ -230,7 +232,10 @@ if (currentPath !== '/') {
 
 	.MenuItemText {
 		font-family: 'Kommissar', Arial, sans-serif;
-		font-size: 10vw;
+		/* Limited by height too, so all five items always fit. */
+		font-size: min(10vw, 19vh);
+		font-size: min(10vw, 19dvh);
+		line-height: 1;
 		font-weight: 900;
 		color: white;
 		text-transform: uppercase;
@@ -257,7 +262,8 @@ if (currentPath !== '/') {
 		}
 
 		.MenuItemText {
-			font-size: 24vw;
+			font-size: min(22vw, 14vh);
+			font-size: min(22vw, 14dvh);
 		}
 
 		.OverlayClose {
@@ -274,10 +280,6 @@ if (currentPath !== '/') {
 
 		.HeaderLogo img {
 			height: 70px;
-		}
-
-		.MenuItemText {
-			font-size: 32vw;
 		}
 
 		.OverlayClose {
