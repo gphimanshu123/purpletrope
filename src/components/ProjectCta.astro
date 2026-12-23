@@ -4,12 +4,18 @@ export interface Props {
 }
 
 const { tone = 'dark' } = Astro.props;
+
+// The contact page can't link to itself, so its button opens an email instead.
+const onContactPage = Astro.url.pathname.startsWith('/contact');
+const href = onContactPage
+	? 'mailto:purpletropegallery@gmail.com?subject=Project%20enquiry'
+	: '/contact';
 ---
 
 <aside class:list={['Cta', `Cta--${tone}`]}>
 	<h2 class="pt-display">Have an idea?</h2>
 	<p class="pt-hand">Let’s make something strange, beautiful &amp; completely yours.</p>
-	<a class="pt-button" href="/contact">Start a project <span aria-hidden="true">→</span></a>
+	<a class="pt-button" href={href}>Start a project <span aria-hidden="true">→</span></a>
 </aside>
 
 <style>

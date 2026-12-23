@@ -29,7 +29,8 @@ export interface ShopCategory {
   products: ShopProduct[];
 }
 
-export const enquiryEmail = "purpletropegallery@gmail.com";
+/** The WhatsApp number on the Contact page, with the country code and no "+" or spaces. */
+export const whatsappNumber = "917578013817";
 
 export const shopCategories: ShopCategory[] = [
   {

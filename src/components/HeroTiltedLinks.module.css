@@ -1,0 +1,117 @@
+.container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.link {
+  position: absolute;
+  pointer-events: auto;
+  text-decoration: none;
+  transform-origin: left center;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+.link:hover {
+  transform: scale(1.05) rotate(var(--tilt, -6deg));
+  filter: drop-shadow(0 16px 24px rgba(23, 15, 58, 0.26));
+}
+
+.linkBadge {
+  --badge-bg: linear-gradient(135deg, #4934a5 0%, #35256d 100%);
+  --badge-color: #ffffff;
+  --badge-border: rgba(22, 12, 56, 0.8);
+  --badge-shadow: 6px 6px 0 rgba(17, 17, 17, 0.6);
+
+  font-size: clamp(0.68rem, 2.4vw, 0.95rem);
+  padding: clamp(0.36rem, 1.6vw, 0.65rem) clamp(0.9rem, 2.6vw, 1.45rem);
+  letter-spacing: 0.18em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  min-width: clamp(7rem, 28vw, 10.5rem);
+}
+
+.linkBadge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.link:hover .linkBadge::after,
+.link:focus-visible .linkBadge::after {
+  opacity: 1;
+}
+
+.linkBadge {
+  position: relative;
+}
+
+/* The links sit in the white gaps of the hero artwork, so they are placed
+   in percentages of the picture. */
+.linkBackstage {
+  --tilt: -10deg;
+  top: 34%;
+  left: 26.5%;
+  transform: rotate(var(--tilt));
+}
+
+.linkCollection {
+  --tilt: 6deg;
+  top: 24%;
+  left: 69%;
+  transform: rotate(var(--tilt));
+}
+
+.linkCraft {
+  --tilt: -4deg;
+  top: 61%;
+  left: 52%;
+  transform: rotate(var(--tilt));
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible .linkBadge {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 6px rgba(73, 52, 165, 0.45);
+}
+
+@media (max-width: 1000px) {
+  .link .linkBadge {
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Phones show the left part of the picture only. */
+@media (max-width: 768px) {
+  .linkBackstage {
+    top: 35%;
+    left: 45%;
+  }
+
+  .linkCollection {
+    top: 4%;
+    right: 3%;
+    left: auto;
+  }
+
+  .linkCraft {
+    top: 66%;
+    left: 60%;
+  }
+}

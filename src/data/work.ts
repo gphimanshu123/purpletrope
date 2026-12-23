@@ -115,7 +115,6 @@ export const illustrations: ArtCard[] = [
 ];
 
 export const brandMarks: BrandMark[] = [
-  { title: "Shergaon Folk Quest", description: "Cultural Heritage & Mountain Folk Festival", tag: "Cultural", image: shergaon },
   { title: "Ashtangis Yogshala", description: "Sacred Geometry & Traditional Yoga Sanctuary", tag: "Wellness", image: ashtangis },
   { title: "Jenie's Mascara", description: "Boutique Hair & Makeup Artistry", tag: "Lifestyle", image: jenies },
   { title: "Yo'frost Frozen Yogurt", description: "Artisanal Swirl & Fruity Dessert Bar", tag: "Lifestyle", image: yofrost },
@@ -125,6 +124,7 @@ export const brandMarks: BrandMark[] = [
   { title: "IMVA — Indian Music Video Awards", description: "National Music & Visual Arts Honors", tag: "Media", image: imva },
   { title: "Assam Cultural & Media Emblem", description: "Regional Broadcast, Cinema & Folk Identity", tag: "Cultural", image: assamEmblem },
   { title: "OK! NE", description: "Northeast Youth Culture & Digital Voice", tag: "Media", image: okNe },
+  { title: "Shergaon Folk Quest", description: "Cultural Heritage & Mountain Folk Festival", tag: "Cultural", image: shergaon },
 ];
 
 export const spaces: ArtCard[] = [

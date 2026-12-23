@@ -1,319 +1,55 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import HomeTitle from '../components/home/HomeTitle.astro';
-import MeetTheArtist from '../components/home/MeetTheArtist.astro';
-import { featuredWork, services } from '../data/home';
-import heroArt from '../assets/home/hero.png';
-import heroPhoneArt from '../assets/home/hero-phone.png';
-import letteringArt from '../assets/home/why-it-matters.png';
-
-// Phones and small tablets get a tall drawing of the same scene.
-const heroPhone = await getImage({ src: heroPhoneArt, widths: [480, 768, 1024], sizes: '100vw' });
+import HeroTiltedLinks from '../components/HeroTiltedLinks';
+import MeetTheArtist from '../components/MeetTheArtist.astro';
+import heroArt from '../assets/home/hero-art.png';
 ---
 
-<Layout title="Purple Trope - Art. Design. Stories." home>
-	<main class="home">
-		<section class="Hero">
-			<div class="HeroText">
-				<h1>Art. Design. <br />Stories. <br />Strange little <br />ideas.</h1>
-				<svg viewBox="0 0 120 16" aria-hidden="true"><path d="M3 7h112M8 11h92" stroke="currentColor" stroke-width="6" stroke-linecap="round"></path></svg>
-				<a class="home-pill" href="#what-we-do">Explore the Trope <span aria-hidden="true">→</span></a>
-			</div>
-			<picture>
-				<source media="(max-width: 768px)" srcset={heroPhone.srcSet.attribute} sizes="100vw" width="1024" height="1536" />
-				<Image class="HeroArt" src={heroArt} alt="Doodle landscape with a large cup of brushes and pencils, faces, plants, stairs and small houses" widths={[1100, 1600, 2172]} sizes="100vw" loading="eager" fetchpriority="high" />
-			</picture>
-		</section>
+<Layout title="Purple Trope - Fresh Perspectives">
+	<section class="hero-stage">
+		<div class="hero-stage__artwork">
+			<Image
+				src={heroArt}
+				alt="Black and white line artwork of a face in profile with brushes and pencils for hair, flowing ribbons, a camera, headphones and piano keys"
+				widths={[1000, 1600, 2200, 3000]}
+				sizes="(max-width: 768px) 180vw, 100vw"
+				quality={85}
+				loading="eager"
+				fetchpriority="high"
+			/>
+			<HeroTiltedLinks />
+		</div>
+	</section>
 
-		<section class="Services" id="what-we-do">
-			<HomeTitle>What we do</HomeTitle>
-			<ul>
-				{services.map((service) => (
-					<li>
-						<Image src={service.icon} alt="" height={260} />
-						<h3>{service.title}</h3>
-						<p>{service.text}</p>
-						<a href={service.href} aria-label={`Explore ${service.title}`}><span>Explore</span> <span aria-hidden="true">→</span></a>
-					</li>
-				))}
-			</ul>
-		</section>
-
-		<section class="Featured" id="our-work">
-			<div class="FeaturedTop">
-				<HomeTitle>Our work</HomeTitle>
-				<a href="/work"><span>See all projects</span> <span aria-hidden="true">→</span></a>
-			</div>
-			<div class="FeaturedRow">
-				<button type="button" data-step="-1" aria-label="Previous projects">←</button>
-				<ul id="featuredTrack">
-					{featuredWork.map((work) => (
-						<li>
-							<a href={work.href}>
-								<Image src={work.image} alt={work.alt} widths={[400, 800]} sizes="(max-width: 600px) 80vw, (max-width: 1000px) 45vw, 290px" />
-								<h3>{work.title}</h3>
-								<p>{work.detail}</p>
-							</a>
-						</li>
-					))}
-				</ul>
-				<button type="button" data-step="1" aria-label="More projects">→</button>
-			</div>
-		</section>
-
-		<section class="Story" id="the-story">
-			<Image src={letteringArt} alt="Line drawing of letter shapes made from faces, hands and eyes" widths={[600, 1200]} sizes="(max-width: 768px) 90vw, 45vw" />
-			<div>
-				<HomeTitle>Why it matters</HomeTitle>
-				<p>We believe art doesn’t belong only in galleries.</p>
-				<p>It belongs on walls, in brands, in everyday objects, in public spaces, in conversations—and sometimes, in places nobody expected.</p>
-				<p>We tell stories that are real, raw and rooted.</p>
-				<p><strong>This is our craft. This is our language.</strong></p>
-			</div>
-		</section>
-
-		<MeetTheArtist />
-	</main>
+	<MeetTheArtist />
 </Layout>
 
-<script>
-	const track = document.querySelector<HTMLElement>('#featuredTrack');
-	const buttons = document.querySelectorAll<HTMLButtonElement>('.FeaturedRow > button');
-
-	if (track) {
-		const update = () => {
-			const end = track.scrollWidth - track.clientWidth - 4;
-			buttons.forEach((button) => {
-				button.disabled = button.dataset.step === '1' ? track.scrollLeft >= end : track.scrollLeft <= 4;
-			});
-		};
-
-		buttons.forEach((button) => {
-			button.addEventListener('click', () => {
-				const card = track.querySelector('li');
-				if (!card) return;
-				const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-				track.scrollBy({ left: Number(button.dataset.step) * (card.clientWidth + gap), behavior: 'smooth' });
-			});
-		});
-
-		track.addEventListener('scroll', update, { passive: true });
-		window.addEventListener('resize', update);
-		update();
-	}
-</script>
-
 <style>
-	:global(html) { scroll-behavior: smooth; }
-
-	.home {
-		background: var(--pt-cream);
-		color: #111;
-		font: 17px/1.55 'Helvetica Neue', Arial, sans-serif;
-		overflow-x: clip;
+	.hero-stage {
+		overflow: hidden;
+		background: #fff;
 	}
 
-	/* Hero */
-	.Hero { position: relative; padding-top: clamp(84px, 7.5vw, 130px); }
+	.hero-stage__artwork { position: relative; }
 
-	.HeroArt {
+	.hero-stage__artwork img {
 		display: block;
 		width: 100%;
 		height: auto;
-		mix-blend-mode: multiply;
 	}
 
-	.HeroText {
-		position: absolute;
-		z-index: 1;
-		top: clamp(120px, 12.5vw, 230px);
-		left: 13.2%;
-		width: 19%;
+	/* Leave room for the logo so it doesn't sit on the brushes. */
+	@media (max-width: 1200px) {
+		.hero-stage { padding-top: 90px; }
 	}
 
-	.HeroText h1 {
-		margin: 0;
-		font-family: var(--pt-marker);
-		font-size: clamp(20px, 2.35vw, 44px);
-		font-weight: 400;
-		line-height: 1.2;
-		letter-spacing: 0.03em;
-		text-transform: uppercase;
-		-webkit-text-stroke: 0.5px currentColor;
-	}
-
-	.HeroText svg { display: block; width: 6.4vw; min-width: 64px; margin: 1vw 0 1.6vw; color: var(--pt-violet); }
-	.HeroText .home-pill { font-size: clamp(14px, 1.25vw, 20px); margin-left: -1.8vw; }
-
-	/* What we do */
-	.Services { max-width: 1240px; margin: 0 auto; padding: 56px 5% 60px; }
-
-	.Services ul {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		margin: 26px 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.Services li { display: flex; flex-direction: column; align-items: flex-start; padding: 0 24px; }
-	.Services li + li { border-left: 2px dashed #b9b5ae; }
-	.Services li:first-child { padding-left: 0; }
-
-	.Services img {
-		display: block;
-		width: auto;
-		max-width: 100%;
-		height: 126px;
-		object-fit: contain;
-		object-position: left bottom;
-		mix-blend-mode: multiply;
-	}
-
-	.Services h3,
-	.Featured h3 {
-		margin: 20px 0 6px;
-		font-family: var(--pt-marker);
-		font-size: 25px;
-		font-weight: 400;
-		line-height: 1.2;
-		letter-spacing: 0.03em;
-		text-transform: uppercase;
-		-webkit-text-stroke: 0.4px currentColor;
-	}
-
-	.Services p { max-width: 14em; margin: 0 0 16px; }
-	.Services li a { margin-top: auto; }
-
-	.Services a,
-	.FeaturedTop a {
-		color: inherit;
-		font-family: var(--pt-marker);
-		font-size: 19px;
-		letter-spacing: 0.04em;
-		text-decoration: none;
-		text-transform: uppercase;
-		white-space: nowrap;
-	}
-
-	.Services a span:first-child,
-	.FeaturedTop a span:first-child { border-bottom: 2px solid currentColor; }
-
-	.Services a span:last-child,
-	.FeaturedTop a span:last-child { display: inline-block; margin-left: 6px; transition: transform 0.2s ease; }
-
-	.Services a:hover span:last-child,
-	.FeaturedTop a:hover span:last-child { transform: translateX(5px); }
-
-	/* Our work */
-	.Featured { padding: 34px 0 36px; background: #0a0a0a; color: #fff; }
-
-	.FeaturedTop {
-		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 20px;
-		max-width: 1240px;
-		margin: 0 auto 20px;
-		padding: 0 5%;
-	}
-
-	.FeaturedRow {
-		position: relative;
-		max-width: 1240px;
-		margin: 0 auto;
-		padding: 0 5%;
-	}
-
-	.FeaturedRow ul {
-		display: grid;
-		grid-auto-columns: calc((100% - 36px) / 4);
-		grid-auto-flow: column;
-		gap: 12px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-	}
-
-	.FeaturedRow li { scroll-snap-align: start; }
-	.FeaturedRow li a { display: block; color: inherit; text-decoration: none; }
-
-	.FeaturedRow img {
-		display: block;
-		width: 100%;
-		height: auto;
-		aspect-ratio: 3 / 2;
-		object-fit: cover;
-		transition: opacity 0.2s ease;
-	}
-
-	.FeaturedRow li a:hover img { opacity: 0.85; }
-	.Featured h3 { margin: 14px 0 2px; font-size: 21px; }
-	.Featured li p { margin: 0; color: #ddd; font-size: 16px; }
-
-	.FeaturedRow button {
-		position: absolute;
-		z-index: 1;
-		top: 72px;
-		left: 0;
-		width: 46px;
-		height: 46px;
-		border: 2px solid #fff;
-		border-radius: 50%;
-		background: #0a0a0a;
-		color: #fff;
-		font-size: 20px;
-		line-height: 1;
-		cursor: pointer;
-	}
-
-	.FeaturedRow button:last-child { right: 0; left: auto; }
-	.FeaturedRow button:hover:enabled { background: #fff; color: #000; }
-	.FeaturedRow button:disabled { opacity: 0.35; cursor: default; }
-
-	/* Why it matters */
-	.Story {
-		display: grid;
-		grid-template-columns: 1.1fr 1fr;
-		gap: 6%;
-		align-items: center;
-		max-width: 1240px;
-		margin: 0 auto;
-		padding: 50px 5% 36px;
-	}
-
-	.Story img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-	.Story p { max-width: 27em; margin: 14px 0 0; }
-
-	@media screen and (max-width: 1000px) {
-		.Services ul { grid-template-columns: 1fr 1fr; gap: 44px 0; }
-		.Services li:first-child,
-		.Services li + li:nth-child(odd) { padding-left: 0; border-left: 0; }
-		.FeaturedRow ul { grid-auto-columns: calc((100% - 12px) / 2); }
-		.FeaturedRow button { top: 90px; }
-	}
-
-	@media screen and (max-width: 768px) {
-		/* The tall drawing leaves its top left corner empty for the text. */
-		.Hero { padding-top: 76px; }
-		.HeroText { top: calc(76px + 4.5vw); left: 5%; width: 58%; }
-		.HeroText h1 { font-size: clamp(27px, 8.2vw, 58px); }
-		.HeroText svg { width: 24vw; margin: 2vw 0 4vw; }
-		.HeroText .home-pill { margin-left: 0; padding: 11px 18px; font-size: clamp(14px, 4vw, 22px); }
-
-		.Story { grid-template-columns: 1fr; gap: 30px; }
-	}
-
-	@media screen and (max-width: 600px) {
-		.Services li { padding: 0 0 0 16px; }
-		.Services img { height: 96px; }
-		.Services h3 { font-size: 21px; }
-		.Services p { font-size: 15px; }
-		.FeaturedRow ul { grid-auto-columns: 82%; }
-		.FeaturedRow button { display: none; }
+	/* Phones show the face, brushes and magnifying ring large enough to read. */
+	@media (max-width: 768px) {
+		.hero-stage__artwork img {
+			height: 120vw;
+			object-fit: cover;
+			object-position: left center;
+		}
 	}
 </style>

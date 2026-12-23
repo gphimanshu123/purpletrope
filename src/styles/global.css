@@ -11,11 +11,8 @@
 	--pt-ink: #111;
 	--pt-paper: #efeff2;
 	--pt-yellow: #fbd400;
-	--pt-cream: #f8f5f0;
-	--pt-violet: #8c4fc9;
 	--pt-gutter: 50px;
 	--pt-hand: 'Gloria Hallelujah', cursive;
-	--pt-marker: 'Patrick Hand', 'Gloria Hallelujah', cursive;
 	--pt-display: 'Kommissar', Arial, sans-serif;
 	--pt-body: Arial, sans-serif;
 }
@@ -91,56 +88,5 @@
 .pt-page button:focus-visible,
 .pt-button:focus-visible {
 	outline: 3px solid var(--pt-purple);
-	outline-offset: 3px;
-}
-
-/* Homepage building blocks */
-.home-title {
-	display: inline-block;
-	margin: 0;
-	font-family: var(--pt-marker);
-	font-size: clamp(32px, 3vw, 44px);
-	font-weight: 400;
-	line-height: 1.1;
-	letter-spacing: 0.03em;
-	text-transform: uppercase;
-	-webkit-text-stroke: 0.6px currentColor;
-}
-
-.home-title svg {
-	display: block;
-	width: 100%;
-	height: 10px;
-	margin-top: 2px;
-}
-
-.home-pill {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.7em;
-	padding: 12px 24px;
-	border: 2px solid #000;
-	border-radius: 999px;
-	background: #000;
-	color: #fff;
-	font-family: var(--pt-marker);
-	font-size: 18px;
-	line-height: 1.2;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	text-decoration: none;
-	white-space: nowrap;
-	transition: background 0.2s ease, color 0.2s ease;
-}
-
-.home-pill:hover { background: #fff; color: #000; }
-.home-pill--light { border-color: #fff; background: #fff; color: #000; }
-.home-pill--light:hover { background: transparent; color: #fff; }
-
-.home a:focus-visible,
-.home button:focus-visible,
-.HeaderNav a:focus-visible,
-.HomeFooter a:focus-visible {
-	outline: 3px solid var(--pt-violet);
 	outline-offset: 3px;
 }
