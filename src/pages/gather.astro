@@ -1,0 +1,119 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { gatherEvents } from '../data/gather';
+
+const events = await Promise.all(
+	gatherEvents.map(async (event) => ({
+		...event,
+		images: await Promise.all(
+			event.images.map(async (image) => ({
+				...image,
+				full: (await getImage({ src: image.src, width: Math.min(image.src.width, 1600) })).src,
+			})),
+		),
+	})),
+);
+---
+
+<Layout title="Gather · Purple Trope">
+	<main class="pt-page Gather">
+		<header class="GatherIntro">
+			<h1>Gather</h1>
+			<p class="pt-hand">Art is better when it becomes an experience.</p>
+			<p>We gather to make, wonder, wander and connect. Through art sessions, workshops and creative collaborations, Purple Trope creates spaces where ideas take shape, hands get messy, and art becomes something we experience together.</p>
+		</header>
+
+		{events.map((event) => (
+			<article class="Event" id={event.id}>
+				<div class="EventText">
+					<h2 class="pt-display">{event.title}</h2>
+					<p class="pt-hand">{event.subtitle}</p>
+					{event.body.map((paragraph) => <p>{paragraph}</p>)}
+					<p class="EventMeta">{event.meta}</p>
+				</div>
+				{event.images.length > 0 && (
+					<div class="EventImages">
+						{event.images.map((image) => (
+							<button type="button" data-lightbox={image.full} data-alt={image.alt} data-caption={event.title}>
+								<Image src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(max-width: 900px) 92vw, 50vw" />
+							</button>
+						))}
+					</div>
+				)}
+			</article>
+		))}
+		<Lightbox />
+	</main>
+</Layout>
+
+<style>
+	.GatherIntro {
+		max-width: 820px;
+		padding: 150px var(--pt-gutter) 70px;
+	}
+
+	.GatherIntro p { margin: 18px 0 0; }
+	.GatherIntro .pt-hand { font-size: clamp(20px, 2.6vw, 30px); }
+
+	.Event {
+		display: grid;
+		grid-template-columns: 5fr 6fr;
+		gap: 60px;
+		align-items: start;
+		margin: 0 var(--pt-gutter);
+		padding: 70px 0;
+		border-top: 2px solid #000;
+	}
+
+	.Event h2 { font-size: clamp(42px, 5vw, 68px); }
+	.EventText p { max-width: 34em; margin: 16px 0 0; }
+	.EventText .pt-hand { font-size: 21px; }
+
+	.EventText .EventMeta {
+		margin-top: 26px;
+		color: #6a3f77;
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.EventImages {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 14px;
+	}
+
+	.EventImages button {
+		display: block;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+	}
+
+	.EventImages img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+
+	/* The first photo leads; a fourth photo also gets the full width. */
+	.EventImages button:first-child,
+	.EventImages button:nth-child(4) { grid-column: 1 / -1; }
+
+	.EventImages button:first-child img,
+	.EventImages button:nth-child(4) img { aspect-ratio: 16 / 10; }
+
+	#mind-india .EventImages button:first-child img { object-position: 50% 30%; }
+
+	@media screen and (max-width: 900px) {
+		.Event { grid-template-columns: 1fr; gap: 32px; padding: 50px 0; }
+	}
+
+	@media screen and (max-width: 480px) {
+		.GatherIntro { padding-top: 110px; padding-bottom: 50px; }
+	}
+</style>

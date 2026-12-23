@@ -1,0 +1,96 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { enquiryEmail, shopCategories, type ShopCategory } from '../../data/shop';
+
+export function getStaticPaths() {
+	return shopCategories.map((category) => ({
+		params: { category: category.slug },
+		props: { category },
+	}));
+}
+
+const { category } = Astro.props as { category: ShopCategory };
+const products = await Promise.all(
+	category.products.map(async (product) => ({
+		...product,
+		full: (await getImage({ src: product.image, width: Math.min(product.image.width, 1800) })).src,
+	})),
+);
+const enquiry = `mailto:${enquiryEmail}?subject=${encodeURIComponent(`Purple Trope ${category.name} enquiry`)}`;
+---
+
+<Layout title={`${category.name} - Purple Trope`}>
+	<main class="pt-page Category">
+		<a class="CategoryBack" href="/shop">← Shop</a>
+		<header>
+			<h1>{category.name}</h1>
+			<p class="CategoryTag">{category.tagline}</p>
+			<p>{category.description}</p>
+		</header>
+
+		<ul class:list={['Products', { 'Products--single': products.length === 1 }]}>
+			{products.map((product) => (
+				<li>
+					<button type="button" data-lightbox={product.full} data-alt={product.alt} data-caption={product.name ?? category.name}>
+						<Image src={product.image} alt={product.alt} widths={[400, 800, 1200]} sizes="(max-width: 700px) 90vw, 45vw" />
+					</button>
+					{product.name && <h2>{product.name}</h2>}
+				</li>
+			))}
+		</ul>
+
+		<div class="CategoryActions">
+			{category.storeUrl
+				? <a class="pt-button" href={category.storeUrl}>Shop all merch <span aria-hidden="true">→</span></a>
+				: <a class="pt-button" href={enquiry}>Email to buy</a>}
+		</div>
+		<Lightbox />
+	</main>
+</Layout>
+
+<style>
+	.Category {
+		min-height: 80vh;
+		padding: 140px var(--pt-gutter) 100px;
+		text-align: center;
+	}
+
+	.CategoryBack { color: #000; font-family: var(--pt-hand); }
+	.Category h1 { margin-top: 16px; font-size: clamp(56px, 9vw, 120px); }
+	.Category header p { margin: 10px 0 0; }
+	.Category .CategoryTag { color: #000; font-size: 26px; font-style: italic; line-height: 1.4; }
+
+	.Products {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 32px;
+		align-items: flex-start;
+		justify-content: center;
+		max-width: 1240px;
+		margin: 60px auto;
+		padding: 0;
+		list-style: none;
+	}
+
+	.Products li { flex: 0 1 380px; }
+	.Products--single li { flex-basis: 460px; }
+
+	.Products button {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+	}
+
+	.Products img { display: block; width: 100%; height: auto; }
+
+	.Products h2 {
+		margin: 14px 0 0;
+		color: #000;
+		font-size: 20px;
+	}
+</style>

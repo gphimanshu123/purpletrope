@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { shopCategories } from '../../data/shop';
+---
+
+<Layout title="Shop - Purple Trope">
+	<main class="pt-page Shop">
+		<h1>Shop</h1>
+
+		<ul class="ShopGrid">
+			{shopCategories.map((category) => (
+				<li>
+					<a href={`/shop/${category.slug}`}>
+						<span class="ShopNote">{category.note}</span>
+						<Image src={category.cover} alt={category.coverAlt} widths={[400, 700]} sizes="(max-width: 768px) 90vw, 30vw" loading="eager" />
+						<span class="ShopName">{category.name}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+
+		<div class="ShopJoy">
+			<h2>Pick your little joy.</h2>
+			<p>A little art. A little thought. A little Purple Trope.</p>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.Shop { padding: 150px var(--pt-gutter) 100px; }
+
+	.ShopGrid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(28px, 6vw, 90px);
+		max-width: 1200px;
+		margin: 70px auto 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ShopGrid a {
+		display: block;
+		color: #000;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	.ShopNote {
+		display: block;
+		margin-bottom: 10px;
+		font-family: var(--pt-hand);
+		font-size: 18px;
+	}
+
+	.ShopGrid img {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		border: 3px solid #000;
+		object-fit: cover;
+		transition: transform 0.25s ease;
+	}
+
+	.ShopGrid a:hover img { transform: rotate(-1.5deg) scale(1.02); }
+
+	.ShopName {
+		display: block;
+		margin-top: 14px;
+		font-family: var(--pt-display);
+		font-size: clamp(26px, 3vw, 38px);
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	.ShopJoy {
+		margin-top: 80px;
+		text-align: center;
+	}
+
+	.ShopJoy h2 { margin: 0; color: #000; font-size: 30px; }
+	.ShopJoy p { margin: 8px 0 0; font-size: 20px; }
+
+	@media screen and (max-width: 768px) {
+		.ShopGrid { grid-template-columns: 1fr; gap: 50px; max-width: 420px; }
+	}
+
+	@media screen and (max-width: 480px) {
+		.Shop { padding-top: 110px; }
+		.ShopGrid { margin-top: 40px; }
+	}
+</style>

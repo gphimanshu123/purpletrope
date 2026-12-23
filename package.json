@@ -6,25 +6,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "seed:page-headers": "node ./sanity/seed/pageHeaders.mjs",
-    "seed:work-projects": "node ./sanity/seed/workProjects.mjs"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
     "@astrojs/vercel": "^9.0.4",
-    "@portabletext/react": "^4.0.3",
-    "@portabletext/types": "^2.0.15",
-    "@sanity/astro": "^3.2.10",
-    "@sanity/client": "^7.12.1",
-    "@sanity/image-url": "^1.2.0",
-    "@sanity/vision": "^4.14.2",
     "astro": "^5.17.2",
-    "groq": "^3.99.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sanity": "^3.99.0",
-    "swiper": "^11.2.10"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.2",

@@ -1,31 +1,8 @@
 ---
-// Footer component for the portfolio
+// Footer for every page except the homepage
 ---
 
 <footer class="Footer">
-	<div class="FooterBlocks clearfix">
-		<a data-id="1" class="FooterBlock FooterBlock--black" href="/about" target="_self">
-			<i><svg><use xlink:href="#whoareyou"></use></svg></i>
-			<span class="FooterBlockBack" style="background-image: url('https://scontent-dfw5-1.cdninstagram.com/v/t51.2885-15/e35/s1080x1080/78882265_1571065759703183_9087379482590592760_n.jpg?_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_cat=111&_nc_ohc=AF4nOxNY1qYAX_Pdw3F&oh=290f45debcbe59e1e25abd5acab3bc0e&oe=5F11193A');"></span>
-			<span class="FooterBlockTag">WHO
-ARE
-WE?</span>
-		</a>
-		<a data-id="2" class="FooterBlock" href="/services" target="_self">
-			<i><svg><use xlink:href="#youareyou"></use></svg></i>
-			<span class="FooterBlockBack" style="background-image: url('https://scontent-dfw5-2.cdninstagram.com/v/t51.2885-15/e15/11380088_1564072340521746_934620957_n.jpg?_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_cat=106&_nc_ohc=tkNcaW915YMAX-l_Xel&oh=18d1c6905f1f7946dad559fabce7a7db&oe=5F12C03D');"></span>
-			<span class="FooterBlockTag">WHAT
-WE
-DO?</span>
-		</a>
-		<a data-id="3" class="FooterBlock FooterBlock--black" href="/mission" target="_self">
-			<i><svg><use xlink:href="#areyouyou"></use></svg></i>
-			<span class="FooterBlockBack" style="background-image: url('https://scontent-dfw5-1.cdninstagram.com/v/t51.2885-15/e35/51007972_538994979938698_3567228406158465059_n.jpg?_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_cat=110&_nc_ohc=xsKoWVzOWbQAX_Anx1I&oh=c5a93ecd7d0a69a10def26c0ea666b4f&oe=5F13253A');"></span>
-			<span class="FooterBlockTag">WHY
-IT
-MATTERS</span>
-		</a>
-	</div>
 	<div class="FooterLinks">
 		<div class="FooterLinksRow">
 			<div class="FooterLinksInner">
@@ -33,7 +10,7 @@ MATTERS</span>
 				<a data-label="info" href="/info/" class="FooterLink u-Route">INFO</a>
 				<a data-label="work" href="/work/" class="FooterLink u-Route">WORK</a>
 				<a data-label="contact" href="/contact/" class="FooterLink u-Route">CONTACT</a>
-				<a data-label="blogs" href="/blog/" class="FooterLink u-Route">BLOGS</a>
+				<a data-label="gather" href="/gather/" class="FooterLink u-Route">GATHER</a>
 			</div>
 			<div class="FooterLinksSocial">
 				<a href="#" target="_blank">FACEBOOK</a>
@@ -50,125 +27,9 @@ MATTERS</span>
 </footer>
 
 <style>
-	@font-face {
-		font-family: 'Kommissar';
-		src: url('/fonts/Kommissar.woff2') format('woff2');
-		font-weight: normal;
-		font-style: normal;
-		font-display: swap;
-	}
-
 	.Footer {
 		position: relative;
 		z-index: 70;
-	}
-
-	.FooterBlocks {
-		background: #000;
-	}
-
-	.FooterBlock {
-		position: relative;
-		display: inline-block;
-		float: left;
-		width: 33.333%;
-		max-height: 600px;
-		min-height: 420px;
-		height: 41vw;
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterBlock {
-			max-height: 200px;
-			min-height: 130px;
-		}
-	}
-
-	.FooterBlock i {
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		background: #fff;
-	}
-
-	.FooterBlock i svg {
-		width: 100%;
-		height: 100%;
-		fill: #000;
-	}
-
-	.isDesktop .FooterBlock i svg {
-		transition: opacity .3s;
-	}
-
-	.FooterBlockTag {
-		text-align: center;
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 50%;
-		transform: translateY(-50%);
-		font-size: 64px;
-		opacity: 1;
-		color: #000;
-		font-family: 'Gloria Hallelujah', cursive;
-		font-weight: 400;
-		white-space: pre-line;
-		line-height: 1.2;
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterBlockTag {
-			font-size: 24px;
-			top: 50%;
-			transform: translateY(-50%);
-		}
-	}
-
-	.isDesktop .FooterBlockTag {
-		transition: opacity .3s;
-	}
-
-	.FooterBlockBack {
-		position: absolute;
-		top: 13.4%;
-		left: 12.5%;
-		right: 12.5%;
-		bottom: 21.5%;
-		opacity: 0;
-		background-size: contain;
-		background-position: 50%;
-		background-repeat: no-repeat;
-	}
-
-	.isDesktop .FooterBlockBack {
-		transition: opacity .3s;
-	}
-
-	body.isDesktop .FooterBlock:hover .FooterBlockBack,
-	body.isNotDesktop .FooterBlock.active .FooterBlockBack {
-		opacity: 1;
-	}
-
-	body.isDesktop .FooterBlock:hover i svg,
-	body.isNotDesktop .FooterBlock.active i svg {
-		opacity: 0;
-	}
-
-	.FooterBlock--black i {
-		background: #000;
-	}
-
-	.FooterBlock--black i svg {
-		fill: #fff;
-	}
-
-	.FooterBlock--black .FooterBlockTag {
-		color: #fff;
-		font-family: 'Gloria Hallelujah', cursive;
-		font-weight: 400;
 	}
 
 	.FooterLinks {
@@ -420,11 +281,5 @@ MATTERS</span>
 			color: #666;
 			opacity: 1;
 		}
-	}
-
-	.clearfix:after {
-		content: "";
-		display: table;
-		clear: both;
 	}
 </style>

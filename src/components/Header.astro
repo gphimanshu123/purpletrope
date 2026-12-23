@@ -1,4 +1,10 @@
 ---
+export interface Props {
+	home?: boolean;
+}
+
+const { home = false } = Astro.props;
+
 const normalizePathname = (pathname: string) => {
 	const path = pathname.replace(/\/$/, '');
 	return path === '' ? '/' : path;
@@ -15,7 +21,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
 	{ label: 'INFO', href: '/info' },
 	{ label: 'WORK', href: '/work' },
 	{ label: 'CONTACT', href: '/contact' },
-	{ label: 'BLOGS', href: '/blog' }
+	{ label: 'GATHER', href: '/gather' }
 ];
 
 const currentPath = normalizePathname(Astro.url.pathname);
@@ -36,10 +42,24 @@ if (currentPath !== '/') {
 }
 ---
 
-<header class="Header">
+<header class:list={['Header', { 'Header--home': home }]}>
 	<div class="HeaderLogo" id="headerLogo">
 		<img src="/logo.png" alt="Purple Trope Logo" />
 	</div>
+	{home && (
+		<nav class="HeaderNav" aria-label="Homepage sections">
+			<a href="#what-we-do">What we do</a>
+			<a href="#our-work">Our work</a>
+			<a href="#the-story">The story</a>
+			<a href="#meet-the-artist">Meet the artist</a>
+		</nav>
+		<div class="HeaderActions">
+			<a class="HeaderCta" href="/contact">Get in touch</a>
+			<button class="HeaderMenu" id="headerMenu" type="button" aria-label="Open menu">
+				<span></span><span></span><span></span>
+			</button>
+		</div>
+	)}
 </header>
 
 <!-- Full Screen Overlay -->
@@ -70,7 +90,7 @@ if (currentPath !== '/') {
 		}
 
 		// Open overlay when logo is clicked
-		headerLogo.addEventListener('click', function() {
+		const openMenu = function() {
 			overlay.classList.add('active');
 			document.body.style.overflow = 'hidden'; // Prevent scrolling
 			
@@ -85,7 +105,10 @@ if (currentPath !== '/') {
 					item.style.transform = 'translateY(0)';
 				}, 200 + (index * 150)); // 200ms base delay + 150ms per item
 			});
-		});
+		};
+
+		headerLogo.addEventListener('click', openMenu);
+		document.getElementById('headerMenu')?.addEventListener('click', openMenu);
 
 		// Close overlay when close button is clicked
 		overlayClose.addEventListener('click', function() {
@@ -139,6 +162,73 @@ if (currentPath !== '/') {
 		left: 0;
 		z-index: 1000;
 		padding: 20px;
+	}
+
+	/* Homepage header: logo, section links, contact button and menu */
+	.Header--home {
+		position: absolute;
+		right: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 22px 5.5%;
+	}
+
+	.HeaderNav {
+		display: flex;
+		gap: clamp(18px, 2.6vw, 40px);
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.HeaderNav a {
+		color: #000;
+		font: 500 15px/1.4 'Helvetica Neue', Arial, sans-serif;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.HeaderNav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+	.HeaderActions { display: flex; align-items: center; gap: 22px; }
+
+	.HeaderCta {
+		padding: 11px 20px;
+		border: 2px solid #000;
+		border-radius: 999px;
+		background: #000;
+		color: #fff;
+		font: 600 14px/1.2 'Helvetica Neue', Arial, sans-serif;
+		text-decoration: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.HeaderCta:hover { background: #fff; color: #000; }
+
+	.HeaderMenu {
+		display: grid;
+		gap: 6px;
+		width: 44px;
+		padding: 12px 8px;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	.HeaderMenu span { height: 2px; background: #000; }
+	.HeaderMenu span:nth-child(2) { width: 70%; }
+
+	@media screen and (max-width: 960px) {
+		.HeaderNav { display: none; }
+	}
+
+	@media screen and (max-width: 400px) {
+		.Header--home { gap: 10px; }
+		.HeaderActions { gap: 8px; }
+		.HeaderCta { padding: 9px 14px; font-size: 13px; }
 	}
 
 	.HeaderLogo {
@@ -217,7 +307,8 @@ if (currentPath !== '/') {
 		position: relative;
 		display: flex;
 		align-items: center;
-		height: 20vh;
+		flex: 0 1 20vh;
+		min-height: 0;
 		width: 100%;
 		text-decoration: none;
 		opacity: 0;

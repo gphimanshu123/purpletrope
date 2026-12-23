@@ -1,47 +1,189 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import WorkShowcase, { type WorkImage, type WorkProject } from '../components/work/WorkShowcase';
-import { loadSanityQuery } from '../lib/sanityClient';
-import groq from 'groq';
-import type { PageHeaderContent } from '../types/pageHeader';
+import Lightbox from '../components/Lightbox.astro';
+import ProjectCta from '../components/ProjectCta.astro';
+import ArtCards from '../components/work/ArtCards.astro';
+import BrandMarks from '../components/work/BrandMarks.astro';
+import { brandMarks, hero, illustrations, murals, spaces } from '../data/work';
 
-export const prerender = true;
-
-const workQuery = groq`*[_type == "work"] | order(coalesce(order, 9999) asc, _createdAt desc) {
-  "id": _id,
-  title,
-  role,
-  description,
-  period,
-  cmsOptions,
-  images[]{
-    ...,
-    "url": asset->url
-  }
-}`;
-
-const sanityProjects = await loadSanityQuery<WorkProject[]>(workQuery);
-const pageHeaderQuery = groq`*[_type == "pageHeader" && page == "work"][0]{
-  label,
-  title,
-  description
-}`;
-const pageHeader = await loadSanityQuery<Pick<PageHeaderContent, "label" | "title" | "description"> | null>(pageHeaderQuery);
-
-const projects: WorkProject[] = (sanityProjects ?? []).map((project) => {
-	const filteredBadges = project.cmsOptions?.filter((tag) => Boolean(tag && tag.trim()));
-	const filteredImages = ((project.images ?? []) as WorkImage[]).filter((image) => Boolean(image));
-	const trimmedRole = project.role?.trim();
-
-	return {
-		...project,
-		role: trimmedRole ? trimmedRole : undefined,
-		cmsOptions: filteredBadges,
-		images: filteredImages.length > 0 ? filteredImages : undefined,
-	};
-});
+const muralCards = await Promise.all(
+	murals.map(async (mural) => ({
+		...mural,
+		full: (await getImage({ src: mural.image, width: Math.min(mural.image.width, 1800) })).src,
+	})),
+);
 ---
 
 <Layout title="Work · Purple Trope">
-	<WorkShowcase client:load projects={projects} header={pageHeader ?? undefined} />
+	<main class="pt-page">
+		<section class="WorkHero">
+			<Image src={hero.image} alt={hero.alt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+			<p class="WorkHeroLabel"><strong>{hero.title}</strong>{hero.place}</p>
+		</section>
+
+		<header class="WorkIntro">
+			<h1>Work</h1>
+			<p class="WorkLead">Art that finds its way into walls, brands, spaces &amp; stories.</p>
+			<p>From large-scale murals to tiny details, every project begins with an idea and ends somewhere a little more alive.</p>
+		</header>
+
+		<section class="WorkSection" id="murals">
+			<header>
+				<h2 class="pt-display">Murals &amp; Spatial Art</h2>
+				<p class="pt-hand">Big walls. Bigger stories.</p>
+				<p>Large-scale artwork that transforms walls and spaces into immersive visual experiences.</p>
+			</header>
+			<ul class="Murals">
+				{muralCards.map((mural) => (
+					<li>
+						<button type="button" data-lightbox={mural.full} data-alt={mural.alt} data-caption={mural.title}>
+							<Image src={mural.image} alt={mural.alt} widths={[500, 900, 1400]} sizes="(max-width: 768px) 92vw, 46vw" />
+						</button>
+						<h3>{mural.title}</h3>
+						<p>{mural.size} | {mural.place}<br />{mural.type}</p>
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<ProjectCta />
+
+		<section class="WorkSection" id="illustration">
+			<header>
+				<h2 class="pt-display">Illustration &amp; Visual Art</h2>
+				<p class="pt-hand">Where lines wander and ideas take shape.</p>
+				<p>Contemporary illustrations, mindful doodling, and distinctive artwork for brands, publications, products, and campaigns.</p>
+			</header>
+			<ArtCards cards={illustrations} />
+		</section>
+
+		<section class="WorkSection WorkSection--dots" id="brand">
+			<header>
+				<h2 class="pt-display">Brand &amp; Visual Identity</h2>
+				<p class="pt-hand">Making brands look like themselves.</p>
+				<p>Art-led visual identities, creative direction, and design systems that give brands a unique personality.</p>
+			</header>
+			<BrandMarks marks={brandMarks} />
+		</section>
+
+		<section class="WorkSection" id="spaces">
+			<header>
+				<h2 class="pt-display">Art for Spaces</h2>
+				<p class="pt-hand">Because a space should have a personality too.</p>
+				<p>Custom artwork and visual concepts for cafés, restaurants, homes, offices, hospitality spaces, and other environments.</p>
+			</header>
+			<ArtCards cards={spaces} />
+		</section>
+
+		<section class="WorkSection WorkSection--last" id="creative-projects">
+			<header>
+				<h2 class="pt-display">Creative Projects</h2>
+				<p class="pt-hand">The beautiful things that don’t fit into a box.</p>
+				<p>Collaborations, commissioned artworks, workshops, installations, and experimental projects.</p>
+			</header>
+		</section>
+
+		<ProjectCta />
+		<Lightbox />
+	</main>
 </Layout>
+
+<style>
+	.WorkHero {
+		position: relative;
+		height: 100vh;
+		height: 100svh;
+		min-height: 420px;
+	}
+
+	.WorkHero img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.WorkHeroLabel {
+		position: absolute;
+		bottom: 32px;
+		left: var(--pt-gutter);
+		margin: 0;
+		padding: 10px 18px;
+		background: #fff;
+		color: #000;
+		font-family: var(--pt-hand);
+		font-size: 17px;
+	}
+
+	.WorkHeroLabel strong {
+		display: block;
+		font-size: 24px;
+		font-weight: 400;
+		line-height: 1.4;
+	}
+
+	.WorkIntro {
+		max-width: 900px;
+		padding: 90px var(--pt-gutter) 20px;
+	}
+
+	.WorkIntro p { margin: 16px 0 0; }
+
+	.WorkIntro .WorkLead {
+		color: #000;
+		font-size: clamp(22px, 3vw, 32px);
+		line-height: 1.35;
+	}
+
+	.WorkSection { padding: 80px var(--pt-gutter) 100px; }
+	.WorkSection--last { padding-bottom: 50px; }
+
+	.WorkSection--dots {
+		background: #f8f7f2 radial-gradient(#d6d3c8 1.2px, transparent 1.4px) 0 0 / 26px 26px;
+	}
+
+	.WorkSection header { max-width: 820px; margin-bottom: 50px; }
+	.WorkSection header p { margin: 12px 0 0; }
+	.WorkSection header .pt-hand { font-size: clamp(19px, 2.2vw, 26px); }
+
+	.Murals {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 50px 36px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.Murals button {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+	}
+
+	.Murals img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.Murals h3 {
+		margin: 16px 0 2px;
+		color: #000;
+		font-size: 22px;
+		line-height: 1.3;
+	}
+
+	.Murals p { margin: 0; }
+
+	@media screen and (max-width: 768px) {
+		.Murals { grid-template-columns: 1fr; }
+		.WorkSection { padding-block: 60px 70px; }
+	}
+</style>
