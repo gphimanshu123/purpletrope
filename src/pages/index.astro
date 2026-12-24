@@ -19,8 +19,8 @@ const phoneWebp = await getImage({ src: heroArtPhone, format: 'webp', quality: 9
 	<section class="hero-stage">
 		<div class="hero-stage__artwork">
 			<picture>
-				<source media="(max-width: 640px)" type="image/avif" srcset={phoneAvif.src} width="756" height="1344" />
-				<source media="(max-width: 640px)" type="image/webp" srcset={phoneWebp.src} width="756" height="1344" />
+				<source media="(max-width: 640px)" type="image/avif" srcset={phoneAvif.src} width="840" height="1590" />
+				<source media="(max-width: 640px)" type="image/webp" srcset={phoneWebp.src} width="840" height="1590" />
 				<source type="image/avif" srcset={wideAvif.srcSet.attribute} sizes="100vw" />
 				<img
 					src={wideWebp.src}
@@ -36,7 +36,7 @@ const phoneWebp = await getImage({ src: heroArtPhone, format: 'webp', quality: 9
 		</div>
 	</section>
 
-	<MeetTheArtist />
+	<MeetTheArtist slot="after-cta" />
 </Layout>
 
 <style>
@@ -58,8 +58,8 @@ const phoneWebp = await getImage({ src: heroArtPhone, format: 'webp', quality: 9
 		.hero-stage { padding-top: 90px; }
 	}
 
-	/* On phones the artwork starts level with the top of the logo. */
+	/* The phone artwork has its own space for the logo. */
 	@media (max-width: 640px) {
-		.hero-stage { padding-top: 10px; }
+		.hero-stage { padding-top: 0; }
 	}
 </style>

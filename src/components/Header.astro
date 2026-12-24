@@ -36,7 +36,7 @@ if (currentPath !== '/') {
 }
 ---
 
-<header class="Header">
+<header class:list={['Header', { 'Header--home': currentPath === '/' }]}>
 	<div class="HeaderLogo" id="headerLogo">
 		<img src="/logo.webp" alt="Purple Trope Logo" />
 	</div>
@@ -287,5 +287,12 @@ if (currentPath !== '/') {
 			right: 10px;
 			font-size: 28px;
 		}
+	}
+
+	/* The home page's phone artwork leaves a gap for the logo, so there it is
+	   placed and sized as a share of the picture. */
+	@media screen and (max-width: 640px) {
+		.Header--home { padding: 9vw 0 0 6.7vw; }
+		.Header--home .HeaderLogo img { display: block; width: 32vw; height: auto; }
 	}
 </style>

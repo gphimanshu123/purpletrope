@@ -6,14 +6,20 @@ import { shopCategories } from '../../data/shop';
 
 <Layout title="Shop - Purple Trope">
 	<main class="pt-page Shop">
-		<h1>Shop</h1>
+		<header class="ShopIntro">
+			<h1>Shop</h1>
+			<p class="ShopLead">Take a little Purple Trope with you.</p>
+			<p>See our collection of little things born from the Purple Trope universe — made to be used, worn, gifted, collected and lived with.</p>
+			<p>From playful merch and conscious creations to prints of our artwork, every piece carries a little bit of our imagination.</p>
+			<p><strong>Make space for something that makes you smile.</strong></p>
+		</header>
 
 		<ul class="ShopGrid">
 			{shopCategories.map((category) => (
 				<li>
 					<a href={`/shop/${category.slug}`}>
 						<span class="ShopNote">{category.note}</span>
-						<Picture formats={['avif']} fallbackFormat="webp" src={category.cover} alt={category.coverAlt} widths={[400, 700]} sizes="(max-width: 768px) 90vw, 30vw" loading="eager" />
+						<Picture formats={['avif']} fallbackFormat="webp" src={category.cover} alt={category.coverAlt} style={category.coverPosition && `object-position: ${category.coverPosition}`} widths={[400, 700]} sizes="(max-width: 768px) 90vw, 30vw" loading="eager" />
 						<span class="ShopName">{category.name}</span>
 					</a>
 				</li>
@@ -29,6 +35,16 @@ import { shopCategories } from '../../data/shop';
 
 <style>
 	.Shop { padding: 150px var(--pt-gutter) 100px; }
+
+	.ShopIntro { max-width: 820px; }
+	.ShopIntro p { margin: 16px 0 0; }
+	.ShopIntro strong { color: #000; }
+
+	.ShopIntro .ShopLead {
+		color: #000;
+		font-size: clamp(22px, 3vw, 32px);
+		line-height: 1.35;
+	}
 
 	.ShopGrid {
 		display: grid;

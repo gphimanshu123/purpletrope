@@ -29,6 +29,7 @@ const { title = "Purple Trope" } = Astro.props;
 		<slot />
 		<Footer />
 		<ProjectCta />
+		<slot name="after-cta" />
 		<Copyright />
 	</body>
 </html>

@@ -29,7 +29,7 @@ import okNe from "../assets/work/brand/ok-ne.jpg";
 
 import triptych from "../assets/work/spaces/triptych.jpg";
 import counterMural from "../assets/work/spaces/counter-mural.jpg";
-import zubeenMural from "../assets/work/spaces/ode-to-zubeen-garg-mural.jpg";
+import rollThroughTime from "../assets/work/spaces/a-roll-through-time.jpg";
 import storefront from "../assets/work/spaces/storefront-facade.jpg";
 import foodsCounter from "../assets/work/spaces/local-foods-counter.jpg";
 import southCoastCounter from "../assets/work/spaces/south-coast-counter.jpg";
@@ -130,7 +130,7 @@ export const brandMarks: BrandMark[] = [
 export const spaces: ArtCard[] = [
   { note: "a thought in colour", category: "Rhythm in Colour", title: "Triptych Canvas Installation", image: triptych, alt: "Three bright music-themed canvases on a white wall" },
   { note: "made from imagination", category: "Local Foods - High Contrast Pop Counter", title: "Interior Dining Counter Mural", image: counterMural, alt: "Restaurant counter wrapped in yellow, black and white artwork" },
-  { note: "lines in motion", category: "Surface Art on Canvas", title: "An Ode to Zubeen Garg", image: zubeenMural, alt: "Retro illustration of four dancers with a steam train and old buildings" },
+  { note: "lines in motion", category: "Surface Art on Canvas", title: "A Roll Through Time", image: rollThroughTime, alt: "Orange wall mural of four dancers holding rolls, with a steam train and old Guwahati buildings, above a row of chairs" },
   { note: "wall-scale dreams", category: "Local Foods - Northeast Flavourscape", title: "Exterior Storefront Facade Art", image: storefront, alt: "Storefront wall covered in black, white, red and green artwork" },
   { note: "stories on fabric", category: "Heartland of Hills & Rivers", title: "Architectural Interior Wall Art", image: lavanya, alt: "Illustrated mountain valley with a river, flowers and prayer flags" },
   // The reference image captions the next two "Wearable Tee / Pop Noise" and

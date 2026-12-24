@@ -1,5 +1,11 @@
 ---
 // Footer for every page
+const socialLinks = [
+	{ label: 'FACEBOOK', href: 'https://www.facebook.com/PurpleTrope' },
+	{ label: 'INSTAGRAM', href: 'https://www.instagram.com/purpletrope' },
+	{ label: 'PINTEREST', href: 'https://www.pinterest.com/purpletrope/' },
+	{ label: 'YOUTUBE', href: 'https://www.youtube.com/@purpletrope' },
+];
 ---
 
 <footer class="Footer">
@@ -13,11 +19,9 @@
 				<a data-label="gather" href="/gather/" class="FooterLink u-Route">GATHER</a>
 			</div>
 			<div class="FooterLinksSocial">
-				<a href="#" target="_blank">FACEBOOK</a>
-				<a href="#" target="_blank">INSTAGRAM</a>
-				<a href="#" target="_blank">TWITTER</a>
-				<a href="#" target="_blank">PINTEREST</a>
-				<a href="#" target="_blank">YOUTUBE</a>
+				{socialLinks.map((link) => (
+					<a href={link.href} target="_blank" rel="noopener">{link.label}</a>
+				))}
 			</div>
 		</div>
 	</div>
@@ -161,7 +165,7 @@
 	@media screen and (max-width: 768px) {
 		.FooterLinksInner a.FooterLink {
 			display: block;
-			font-size: 56px;
+			font-size: min(56px, 14vw);
 			line-height: 1.2;
 			margin: 0;
 			padding: 0;
@@ -194,7 +198,7 @@
 		}
 
 		.FooterLinksSocial a {
-			font-size: 38px;
+			font-size: min(38px, 9.5vw);
 			line-height: 1.1;
 			color: #000;
 			text-decoration: none;
