@@ -1,9 +1,9 @@
 ---
-import { Picture, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import PrintDetails from '../../components/PrintDetails.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import ArtCards from '../../components/work/ArtCards.astro';
 import { shopCategories, whatsappLink, type ShopCategory } from '../../data/shop';
 
 export function getStaticPaths() {
@@ -14,15 +14,20 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props as { category: ShopCategory };
-const products = await Promise.all(
-	category.products.map(async (product) => ({
-		...product,
-		full: (await getImage({ src: product.image, width: Math.min(product.image.width, 1800) })).src,
-	})),
-);
 const message = `Hi Purple Trope, I'd like to buy from your ${category.name} collection.`;
 const enquiry = whatsappLink(message);
 const lowestPrice = (sizes: { price: number }[]) => Math.min(...sizes.map(({ price }) => price)).toLocaleString('en-IN');
+const cards = category.products.map((product, index) => ({
+	category: product.name && product.material,
+	title: product.name ?? product.material ?? category.name,
+	image: product.image,
+	alt: product.alt,
+	...(product.sizes && {
+		detail: `From Rs ${lowestPrice(product.sizes)}`,
+		more: 'See sizes & prices',
+		opens: `print-${index}`,
+	}),
+}));
 ---
 
 <Layout title={`${category.name} - Purple Trope`}>
@@ -34,27 +39,7 @@ const lowestPrice = (sizes: { price: number }[]) => Math.min(...sizes.map(({ pri
 			<p>{category.description}</p>
 		</header>
 
-		<ul class:list={['Products', { 'Products--single': products.length === 1 }]}>
-			{products.map((product, index) => (
-				<li>
-					{product.sizes ? (
-						<button type="button" class="PrintOpen" data-details={`print-${index}`}>
-							<Picture formats={['avif']} fallbackFormat="webp" src={product.image} alt={product.alt} widths={[400, 800, 1200]} sizes="(max-width: 700px) 90vw, 45vw" />
-							<span class="PrintName">{product.name}</span>
-							<span class="PrintFrom">From Rs {lowestPrice(product.sizes)}</span>
-							<span class="PrintMore">See sizes &amp; prices</span>
-						</button>
-					) : (
-						<>
-							<button type="button" data-lightbox={product.full} data-alt={product.alt} data-caption={product.name ?? category.name}>
-								<Picture formats={['avif']} fallbackFormat="webp" src={product.image} alt={product.alt} widths={[400, 800, 1200]} sizes="(max-width: 700px) 90vw, 45vw" />
-							</button>
-							{product.name && <h2>{product.name}</h2>}
-						</>
-					)}
-				</li>
-			))}
-		</ul>
+		<div class="Products"><ArtCards cards={cards} layout="centered" /></div>
 
 		<div class="CategoryActions">
 			{category.storeUrl
@@ -67,7 +52,7 @@ const lowestPrice = (sizes: { price: number }[]) => Math.min(...sizes.map(({ pri
 				)}
 		</div>
 		<Lightbox />
-		{products.map((product, index) => product.sizes && <PrintDetails id={`print-${index}`} product={product} />)}
+		{category.products.map((product, index) => product.sizes && <PrintDetails id={`print-${index}`} product={product} />)}
 	</main>
 </Layout>
 
@@ -83,41 +68,5 @@ const lowestPrice = (sizes: { price: number }[]) => Math.min(...sizes.map(({ pri
 	.Category header p { margin: 10px 0 0; }
 	.Category .CategoryTag { color: #000; font-size: 26px; font-style: italic; line-height: 1.4; }
 
-	.Products {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 32px;
-		align-items: flex-start;
-		justify-content: center;
-		max-width: 1240px;
-		margin: 60px auto;
-		padding: 0;
-		list-style: none;
-	}
-
-	.Products li { flex: 0 1 380px; }
-	.Products--single li { flex-basis: 460px; }
-
-	.Products button {
-		display: block;
-		width: 100%;
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: zoom-in;
-	}
-
-	.Products img { display: block; width: 100%; height: auto; }
-
-	.Products h2 {
-		margin: 14px 0 0;
-		color: #000;
-		font-size: 20px;
-	}
-
-	.Products .PrintOpen { font: inherit; color: #333; cursor: pointer; }
-	.PrintOpen span { display: block; }
-	.PrintName { margin-top: 14px; color: #000; font-size: 20px; font-weight: 700; line-height: 1.6; }
-	.PrintMore { text-decoration: underline; text-underline-offset: 4px; }
-	.PrintOpen:hover .PrintMore { color: #000; }
+	.Products { max-width: 1240px; margin: 60px auto; }
 </style>

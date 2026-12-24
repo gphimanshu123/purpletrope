@@ -1,11 +1,15 @@
 ---
 import { Picture, getImage } from 'astro:assets';
-import type { ArtCard } from '../../data/work';
+import { cardNotes, type ArtCard } from '../../data/work';
 
 export interface Props {
 	cards: ArtCard[];
+	/** 'large' is two wide cards a row, 'centered' keeps a short row in the middle. */
+	layout?: 'grid' | 'large' | 'centered';
 }
 
+const { layout = 'grid' } = Astro.props;
+const sizes = layout === 'large' ? '(max-width: 768px) 85vw, 44vw' : '(max-width: 700px) 85vw, 380px';
 const cards = await Promise.all(
 	Astro.props.cards.map(async (card) => ({
 		...card,
@@ -14,19 +18,28 @@ const cards = await Promise.all(
 );
 ---
 
-<ul class="ArtCards">
+<ul class={`ArtCards ArtCards--${layout}`}>
 	{cards.map((card, index) => (
 		<li>
 			<div class="ArtTop">
-				<span class="ArtNote">{card.note}</span>
+				<span class="ArtNote">{card.note ?? cardNotes[index % cardNotes.length]}</span>
 				<span class="ArtNumber">#{String(index + 1).padStart(2, '0')}</span>
 			</div>
-			<button class="ArtCard" type="button" data-lightbox={card.full} data-alt={card.alt} data-caption={card.title}>
+			<button
+				class="ArtCard"
+				type="button"
+				data-details={card.opens}
+				data-lightbox={card.opens ? undefined : card.full}
+				data-alt={card.opens ? undefined : card.alt}
+				data-caption={card.opens ? undefined : card.title}
+			>
 				<span class="ArtImage">
-					<Picture formats={['avif']} fallbackFormat="webp" src={card.image} alt={card.alt} widths={[400, 700]} sizes="(max-width: 700px) 85vw, 380px" />
+					<Picture formats={['avif']} fallbackFormat="webp" src={card.image} alt={card.alt} widths={layout === 'large' ? [500, 800, 1100, 1400] : [400, 700]} sizes={sizes} />
 				</span>
-				<span class="ArtCategory">{card.category}</span>
+				{card.category && <span class="ArtCategory">{card.category}</span>}
 				<span class="ArtTitle">{card.title}</span>
+				{card.detail && <span class="ArtDetail">{card.detail}</span>}
+				{card.more && <span class="ArtMore">{card.more}</span>}
 			</button>
 		</li>
 	))}
@@ -41,6 +54,12 @@ const cards = await Promise.all(
 		padding: 0;
 		list-style: none;
 	}
+
+	.ArtCards--large { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ArtCards--large .ArtImage { aspect-ratio: 4 / 3; }
+
+	.ArtCards--centered { display: flex; flex-wrap: wrap; justify-content: center; }
+	.ArtCards--centered li { flex: 0 1 360px; }
 
 	.ArtCards li { display: flex; flex-direction: column; }
 
@@ -87,6 +106,8 @@ const cards = await Promise.all(
 		transform: rotate(0);
 	}
 
+	.ArtCard[data-details] { cursor: pointer; }
+
 	/* The strip of tape */
 	.ArtCard::before {
 		content: '';
@@ -101,6 +122,8 @@ const cards = await Promise.all(
 
 	.ArtImage {
 		display: grid;
+		/* Keeps tall pictures inside the frame */
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		aspect-ratio: 1;
 		margin-bottom: 18px;
 		border-radius: 8px;
@@ -122,12 +145,17 @@ const cards = await Promise.all(
 		object-fit: contain;
 	}
 
-	.ArtCategory { color: #444; font-size: 15px; }
+	.ArtCategory, .ArtDetail, .ArtMore { color: #444; font-size: 15px; }
+	.ArtMore { text-decoration: underline; text-underline-offset: 4px; }
 
 	.ArtTitle {
 		color: #000;
 		font-size: 20px;
 		font-weight: 700;
 		line-height: 1.3;
+	}
+
+	@media screen and (max-width: 768px) {
+		.ArtCards--large { grid-template-columns: minmax(0, 1fr); }
 	}
 </style>

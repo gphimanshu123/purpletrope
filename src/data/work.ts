@@ -35,20 +35,19 @@ import foodsCounter from "../assets/work/spaces/local-foods-counter.jpg";
 import southCoastCounter from "../assets/work/spaces/south-coast-counter.jpg";
 import kiosk from "../assets/work/spaces/kiosk-wrap.jpg";
 
-export interface Mural {
-  title: string;
-  size: string;
-  place: string;
-  type: string;
-  image: ImageMetadata;
-  alt: string;
-}
-
 /** A taped, polaroid-style card. */
 export interface ArtCard {
-  note: string;
-  category: string;
+  /** Handwritten label above the card. Without one, the next of cardNotes is used. */
+  note?: string;
+  /** Small line above the title. */
+  category?: string;
   title: string;
+  /** Small line below the title. */
+  detail?: string;
+  /** Underlined line at the bottom, for cards that open a details window. */
+  more?: string;
+  /** Id of the details window to open instead of the large picture. */
+  opens?: string;
   image: ImageMetadata;
   alt: string;
 }
@@ -67,36 +66,42 @@ export const hero = {
   alt: "Blue, yellow and white mural covering the walls of South Coast, Guwahati",
 };
 
-export const murals: Mural[] = [
+/** The handwritten labels, in the order they repeat. */
+export const cardNotes = [
+  "a thought in colour",
+  "made from imagination",
+  "lines in motion",
+  "wall-scale dreams",
+  "stories on fabric",
+  "ink & rhythm in public",
+];
+
+export const murals: ArtCard[] = [
   {
     title: "Emami Pacharia Factory",
-    size: "600 sq.ft.",
-    place: "Guwahati",
-    type: "Mural",
+    category: "Mural",
+    detail: "600 sq.ft. | Guwahati",
     image: emamiSpace,
     alt: "Mural of tree-trunk hands holding the Earth against a night sky full of planets",
   },
   {
     title: "The Traveller - The Story House",
-    size: "200 sq.ft.",
-    place: "Guwahati",
-    type: "Mural",
+    category: "Mural",
+    detail: "200 sq.ft. | Guwahati",
     image: theTraveller,
     alt: "Mural of a traveller leaning on a yellow motorbike in front of colourful abstract shapes",
   },
   {
     title: "The Classic Guwahati",
-    size: "300 sq.ft.",
-    place: "Guwahati",
-    type: "Mural",
+    category: "Mural",
+    detail: "300 sq.ft. | Guwahati",
     image: classicGuwahati,
     alt: "Mural of the river at Guwahati with boats, a tea stall, a bicycle and a red and white gamosa",
   },
   {
     title: "Emami Pacharia Factory",
-    size: "600 sq.ft.",
-    place: "Guwahati",
-    type: "Mural",
+    category: "Mural",
+    detail: "600 sq.ft. | Guwahati",
     image: emamiWildlife,
     alt: "Mural of two trees shaped like people, with a rhino, a tiger, a buffalo and a monkey",
   },

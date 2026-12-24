@@ -21,7 +21,7 @@ export interface ShopProduct {
   name?: string;
   image: ImageMetadata;
   alt: string;
-  /** What it is, for example "Canvas print". */
+  /** What it is, for example "Canvas print". Shown as the title while there is no name. */
   material?: string;
   /** Products with sizes open a details window instead of only the picture. */
   sizes?: PrintSize[];
@@ -79,9 +79,9 @@ export const shopCategories: ShopCategory[] = [
     storeUrl: "https://purpletrope.com",
     products: [
       // Its name is still to come.
-      { image: hoodie, alt: "White hoodie with a black line-art print of piano keys, a cassette, a camera and other music shapes" },
-      { name: "Pop Noise", image: popNoise, alt: "White T-shirt with a dense, colourful doodle print" },
-      { name: "Monochrome Tracks", image: monochrome, alt: "Black and white all-over print T-shirt" },
+      { material: "Hoodie", image: hoodie, alt: "White hoodie with a black line-art print of piano keys, a cassette, a camera and other music shapes" },
+      { name: "Pop Noise", material: "Wearable Tee", image: popNoise, alt: "White T-shirt with a dense, colourful doodle print" },
+      { name: "Monochrome Tracks", material: "Art you can wear", image: monochrome, alt: "Black and white all-over print T-shirt" },
     ],
   },
   {
@@ -112,7 +112,7 @@ export const shopCategories: ShopCategory[] = [
       { name: "Whispers of Strength", image: whispers, alt: "Black and white doodle artwork with a large eye and red, yellow and blue accents", material: "Canvas print", sizes: squareSizes },
       // Sent with the first art print pictures, but not in the Shop document:
       // its name, sizes and prices are still to come.
-      { image: assam, alt: "Artwork about Assam with a temple, palm trees, a rhino and a gamosa" },
+      { material: "Art print", image: assam, alt: "Artwork about Assam with a temple, palm trees, a rhino and a gamosa" },
     ],
   },
 ];
