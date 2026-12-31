@@ -38,7 +38,11 @@ if (currentPath !== '/') {
 
 <header class:list={['Header', { 'Header--home': currentPath === '/' }]}>
 	<div class="HeaderLogo" id="headerLogo">
-		<img src="/logo.webp" alt="Purple Trope Logo" />
+		<img src="/logo.webp" alt="Purple Trope Logo" width="400" height="400" />
+		<!-- The four menu lines from the old text logo. -->
+		<svg class="HeaderMenu" viewBox="0 0 20 18" aria-hidden="true">
+			<path d="M0 0h20v3H0zM0 5h20v3H0zM0 10h20v3H0zM0 15h20v3H0z" />
+		</svg>
 	</div>
 </header>
 
@@ -142,6 +146,9 @@ if (currentPath !== '/') {
 	}
 
 	.HeaderLogo {
+		display: flex;
+		align-items: center;
+		gap: 10px;
 		cursor: pointer;
 		transition: transform 0.3s ease;
 	}
@@ -154,6 +161,14 @@ if (currentPath !== '/') {
 		height: 80px;
 		width: auto;
 		max-width: 300px;
+	}
+
+	/* Black lines with a white edge, so they show on light and dark backgrounds. */
+	.HeaderMenu {
+		width: 22px;
+		height: 20px;
+		fill: #000;
+		filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
 	}
 
 	/* Full Screen Overlay */
@@ -292,10 +307,12 @@ if (currentPath !== '/') {
 	/* The home page's phone artwork leaves a gap for the logo, so there it is
 	   placed and sized as a share of the picture. */
 	@media screen and (max-width: 640px) {
-		/* A smaller logo with no space under it; the home page keeps its own size below. */
-		.Header { padding: 10px 10px 0; }
-		.HeaderLogo img { display: block; height: 56px; }
-		.Header--home { padding: 9vw 0 0 6.7vw; }
-		.Header--home .HeaderLogo img { display: block; width: 32vw; height: auto; }
+		/* A small logo close to the top; the home page sizes it from the screen width. */
+		.Header { padding: 8px 8px 0; }
+		.HeaderLogo { gap: 8px; }
+		.HeaderLogo img { display: block; height: 48px; }
+		.HeaderMenu { width: 20px; height: 18px; }
+		.Header--home { padding: 3vw 0 0 4.5vw; }
+		.Header--home .HeaderLogo img { width: 15vw; height: auto; }
 	}
 </style>
