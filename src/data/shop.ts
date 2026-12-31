@@ -46,7 +46,7 @@ export interface ShopCategory {
 }
 
 /** The WhatsApp number on the Contact page, with the country code and no "+" or spaces. */
-const whatsappNumber = "917578013817";
+const whatsappNumber = "919395660133";
 
 /** Opens a WhatsApp chat with the message already typed in. */
 export const whatsappLink = (message: string) =>
@@ -101,6 +101,7 @@ export const shopCategories: ShopCategory[] = [
     name: "Art Prints",
     note: "Art belongs everywhere",
     tagline: "Take a little art home.",
+    buttonLabel: "Own a little art",
     description: "Artwork and illustrations to collect, display and live with.",
     cover: whispers,
     coverAlt: "Black and white doodle artwork with red, yellow and blue accents",

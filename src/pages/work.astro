@@ -5,6 +5,7 @@ import Lightbox from '../components/Lightbox.astro';
 import ProjectCta from '../components/ProjectCta.astro';
 import ArtCards from '../components/work/ArtCards.astro';
 import BrandMarks from '../components/work/BrandMarks.astro';
+import WorkNav from '../components/work/WorkNav.astro';
 import { brandMarks, hero, illustrations, murals, spaces } from '../data/work';
 ---
 
@@ -20,6 +21,8 @@ import { brandMarks, hero, illustrations, murals, spaces } from '../data/work';
 			<p class="WorkLead">Art that finds its way into walls, brands, spaces &amp; stories.</p>
 			<p>From large-scale murals to tiny details, every project begins with an idea and ends somewhere a little more alive.</p>
 		</header>
+
+		<WorkNav />
 
 		<section class="WorkSection" id="murals">
 			<header>
@@ -118,7 +121,8 @@ import { brandMarks, hero, illustrations, murals, spaces } from '../data/work';
 		line-height: 1.35;
 	}
 
-	.WorkSection { padding: 80px var(--pt-gutter) 100px; }
+	/* A jump from the section bar lands with the heading just under the bar. */
+	.WorkSection { padding: 80px var(--pt-gutter) 100px; scroll-margin-top: 112px; }
 	.WorkSection--last { padding-bottom: 50px; }
 
 	.WorkSection--dots {
@@ -131,5 +135,10 @@ import { brandMarks, hero, illustrations, murals, spaces } from '../data/work';
 
 	@media screen and (max-width: 768px) {
 		.WorkSection { padding-block: 60px 70px; }
+	}
+
+	/* Phones have a smaller logo, so the section bar sits higher. */
+	@media screen and (max-width: 640px) {
+		.WorkSection { scroll-margin-top: 76px; }
 	}
 </style>

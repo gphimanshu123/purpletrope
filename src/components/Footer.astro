@@ -28,19 +28,19 @@ const socialLinks = [
 </footer>
 
 <style>
+	/* Stays below the fixed logo, which is always on top while scrolling. */
 	.Footer {
 		position: relative;
 		z-index: 70;
 	}
 
-	/* Slides over the fixed logo, which would otherwise sit on these links. */
-	@media screen and (max-width: 1024px) {
-		.Footer { z-index: 1001; }
-	}
-
 	.FooterLinks {
-		text-align: center;
-		font-family: Kommissar;
+		box-sizing: border-box;
+		width: 100%;
+		overflow: hidden;
+		padding: 32px 0 49px;
+		background: #fff;
+		font-family: 'Kommissar', Arial, sans-serif;
 		font-weight: 900;
 		font-size: 16px;
 		-webkit-user-select: none;
@@ -48,53 +48,76 @@ const socialLinks = [
 		-ms-user-select: none;
 		user-select: none;
 		text-transform: uppercase;
-		padding: 47px 0 53px;
-		background: #fff;
+		--page-size: min(56px, 14vw);
+		--social-size: min(38px, 9.5vw);
 	}
 
-	@media screen and (max-width: 768px) {
+	/* Two columns at every screen size: pages on the left, social links on the right. */
 	.FooterLinksRow {
-			display: flex;
-			flex-direction: row;
-			justify-content: space-between;
-			align-items: flex-start;
-			width: 100%;
-			margin-bottom: 20px;
-			padding: 0 30px;
-			box-sizing: border-box;
-		}
+		box-sizing: border-box;
+		display: flex;
+		justify-content: space-between;
+		align-items: stretch;
+		width: 100%;
+		margin-bottom: 20px;
+		padding: 0 clamp(30px, 6vw, 96px);
 	}
 
-	@media screen and (max-width: 768px) {
-		.FooterLinks {
-			overflow: hidden;
-			padding: 32px 0 49px;
-			background: #fff;
-			width: 100%;
-			box-sizing: border-box;
-		}
+	.FooterLinksInner,
+	.FooterLinksSocial {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.FooterLinksInner { align-items: flex-start; }
+
+	/* As tall as the page links, so the two columns start and end level. The
+	   padding makes up for the smaller lettering: the first link's capitals line
+	   up with the top of SHOP, and the last link sits on GATHER's baseline. */
+	.FooterLinksSocial {
+		align-items: flex-start;
+		justify-content: space-between;
+		padding-top: calc(var(--page-size) * 0.267 - var(--social-size) * 0.217);
+		padding-bottom: calc(var(--page-size) * 0.205 - var(--social-size) * 0.155);
+	}
+
+	/* On wider screens the page links start to the right of the fixed logo, so it
+	   never rests on top of them. */
+	@media screen and (min-width: 641px) {
+		.FooterLinksRow { padding-left: 190px; }
 	}
 
 	.FooterLinks a {
 		position: relative;
+		display: block;
 		color: #000;
-		display: inline-block;
-		font-size: 3.75em;
-		line-height: .98333333em;
+		font-weight: bold;
 		text-decoration: none;
+	}
+
+	.FooterLinksInner a.FooterLink {
+		font-size: var(--page-size);
+		line-height: 1.2;
+	}
+
+	.FooterLinksSocial a {
+		font-size: var(--social-size);
+		line-height: 1.1;
 	}
 
 	.FooterLinks a.FooterLink--active {
 		pointer-events: none;
 	}
 
+	/* Underline on hover */
 	.FooterLinks a:after {
 		content: "";
 		position: absolute;
-		bottom: .375em;
+		bottom: 0;
 		left: 0;
 		width: 0;
-		height: .0625em;
+		height: .08em;
 		background: #000;
 		opacity: 0;
 		transition: width 0s ease-in-out .15s, opacity .15s linear;
@@ -109,106 +132,5 @@ const socialLinks = [
 		opacity: 1;
 		width: 100%;
 		transition: width .15s ease-in-out, opacity 0s;
-	}
-
-	.FooterLinks a.FooterLink {
-		margin-right: .48333333em;
-	}
-
-	.FooterLinks a.FooterLink:after {
-		bottom: -.05em;
-		height: .1em;
-	}
-
-	.FooterLinksSocial {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 2.5em;
-		margin-top: 1.5em;
-	}
-
-	.FooterLinksSocial a {
-		font-family: inherit;
-		font-weight: inherit;
-		font-size: 2.2em;
-		text-decoration: none;
-		color: #000;
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterLinksInner,
-		.FooterLinksSocial {
-			display: flex;
-			flex-direction: column;
-			flex: 1;
-			min-width: 0;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterLinksInner {
-			width: auto;
-			margin-right: 0;
-			flex: 0 0 auto;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterLinksSocial {
-			flex: 1;
-			margin-left: 0;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterLinksInner a.FooterLink {
-			display: block;
-			font-size: min(56px, 14vw);
-			line-height: 1.2;
-			margin: 0;
-			padding: 0;
-			border: none;
-			background: transparent;
-			color: #000;
-			font-weight: bold;
-			text-decoration: none;
-			font-family: 'Kommissar', Arial, sans-serif;
-			width: auto;
-			text-align: left;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterLinksInner a.FooterLink:after {
-			display: none;
-		}
-	}
-
-	@media screen and (max-width: 768px) {
-		.FooterLinksSocial {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-end;
-			gap: 12px;
-			flex: 1;
-			margin-left: 0;
-			width: auto;
-		}
-
-		.FooterLinksSocial a {
-			font-size: min(38px, 9.5vw);
-			line-height: 1.1;
-			color: #000;
-			text-decoration: none;
-			font-weight: bold;
-			font-family: 'Kommissar', Arial, sans-serif;
-			display: block;
-			padding: 0;
-			border: none;
-			background: transparent;
-			text-align: right;
-		}
 	}
 </style>

@@ -292,6 +292,9 @@ if (currentPath !== '/') {
 	/* The home page's phone artwork leaves a gap for the logo, so there it is
 	   placed and sized as a share of the picture. */
 	@media screen and (max-width: 640px) {
+		/* A smaller logo with no space under it; the home page keeps its own size below. */
+		.Header { padding: 10px 10px 0; }
+		.HeaderLogo img { display: block; height: 56px; }
 		.Header--home { padding: 9vw 0 0 6.7vw; }
 		.Header--home .HeaderLogo img { display: block; width: 32vw; height: auto; }
 	}

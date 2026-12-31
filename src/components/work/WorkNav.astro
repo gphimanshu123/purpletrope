@@ -1,0 +1,103 @@
+---
+// Section tabs for the long Work page. They stay below the logo while scrolling,
+// mark the section on screen and jump straight to the one that is clicked.
+const tabs = [
+	{ id: 'murals', label: 'Murals & Spatial Art', short: 'Murals' },
+	{ id: 'illustration', label: 'Illustration & Visual Art', short: 'Illustration' },
+	{ id: 'brand', label: 'Brand & Visual Identity', short: 'Brand' },
+	{ id: 'spaces', label: 'Art for Spaces', short: 'Spaces' },
+	{ id: 'creative-projects', label: 'Creative Projects', short: 'Projects' },
+];
+---
+
+<nav class="WorkNav" aria-label="Work sections">
+	<ul>
+		{tabs.map((tab, index) => (
+			<li>
+				<a href={`#${tab.id}`} aria-current={index === 0 ? 'true' : undefined}>
+					<span class="WorkNavLong">{tab.label}</span>
+					<span class="WorkNavShort">{tab.short}</span>
+				</a>
+			</li>
+		))}
+	</ul>
+</nav>
+
+<script>
+	const nav = document.querySelector<HTMLElement>('.WorkNav')!;
+	const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+	const sections = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
+
+	const update = () => {
+		// The current section is the last one to have reached the upper part of the
+		// screen below the bar.
+		const line = parseFloat(getComputedStyle(nav).top) + nav.offsetHeight + window.innerHeight * 0.2;
+		const current = Math.max(0, sections.findLastIndex((section) => section.getBoundingClientRect().top <= line));
+		links.forEach((link, index) => {
+			if (index === current) link.setAttribute('aria-current', 'true');
+			else link.removeAttribute('aria-current');
+		});
+	};
+
+	window.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update);
+	update();
+</script>
+
+<style>
+	.WorkNav {
+		position: sticky;
+		/* The logo keeps its own row above the bar. */
+		top: 108px;
+		/* Below the logo (1000) and the full-screen menu (2000) */
+		z-index: 900;
+		border-block: 3px solid #000;
+		background: #fff;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+	}
+
+	.WorkNav ul {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-content: center;
+		gap: 10px;
+		box-sizing: border-box;
+		margin: 0;
+		padding: 5px 16px;
+		list-style: none;
+	}
+
+	.WorkNav a {
+		display: block;
+		padding: 7px 18px;
+		border: 2px solid #652b75;
+		border-radius: 999px;
+		color: #652b75;
+		font-family: var(--pt-display);
+		font-size: 15px;
+		font-weight: 900;
+		letter-spacing: 1px;
+		line-height: 1.3;
+		text-decoration: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+		transition: background 0.2s ease, color 0.2s ease;
+	}
+
+	.WorkNav a:hover { background: #f1e8f3; }
+	.WorkNav a[aria-current] { background: #652b75; color: #fff; }
+
+	.WorkNavShort { display: none; }
+
+	@media screen and (max-width: 1279px) {
+		.WorkNavLong { display: none; }
+		.WorkNavShort { display: inline; }
+	}
+
+	@media screen and (max-width: 640px) {
+		.WorkNav { top: 70px; }
+		.WorkNav ul { gap: 6px; padding: 4px 8px; }
+		.WorkNav a { padding: 6px 11px; font-size: 13px; letter-spacing: 0.5px; }
+	}
+</style>

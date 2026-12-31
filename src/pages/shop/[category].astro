@@ -16,14 +16,14 @@ export function getStaticPaths() {
 const { category } = Astro.props as { category: ShopCategory };
 const message = `Hi Purple Trope, I'd like to buy from your ${category.name} collection.`;
 const enquiry = whatsappLink(message);
-const lowestPrice = (sizes: { price: number }[]) => Math.min(...sizes.map(({ price }) => price)).toLocaleString('en-IN');
 const cards = category.products.map((product, index) => ({
 	category: product.name && product.material,
 	title: product.name ?? product.material ?? category.name,
 	image: product.image,
 	alt: product.alt,
+	// Merch cards go straight to the store.
+	href: category.storeUrl,
 	...(product.sizes && {
-		detail: `From Rs ${lowestPrice(product.sizes)}`,
 		more: 'See sizes & prices',
 		opens: `print-${index}`,
 	}),

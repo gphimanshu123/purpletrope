@@ -48,6 +48,8 @@ export interface ArtCard {
   more?: string;
   /** Id of the details window to open instead of the large picture. */
   opens?: string;
+  /** Page the card goes to instead. */
+  href?: string;
   image: ImageMetadata;
   alt: string;
 }

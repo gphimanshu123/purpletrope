@@ -19,20 +19,25 @@ const cards = await Promise.all(
 ---
 
 <ul class={`ArtCards ArtCards--${layout}`}>
-	{cards.map((card, index) => (
+	{cards.map((card, index) => {
+		// A card with its own address is a link; the others open a picture or a details window.
+		const Card = card.href ? 'a' : 'button';
+		const action = card.href
+			? { href: card.href }
+			: {
+				type: 'button',
+				'data-details': card.opens,
+				'data-lightbox': card.opens ? undefined : card.full,
+				'data-alt': card.opens ? undefined : card.alt,
+				'data-caption': card.opens ? undefined : card.title,
+			};
+		return (
 		<li>
 			<div class="ArtTop">
 				<span class="ArtNote">{card.note ?? cardNotes[index % cardNotes.length]}</span>
 				<span class="ArtNumber">#{String(index + 1).padStart(2, '0')}</span>
 			</div>
-			<button
-				class="ArtCard"
-				type="button"
-				data-details={card.opens}
-				data-lightbox={card.opens ? undefined : card.full}
-				data-alt={card.opens ? undefined : card.alt}
-				data-caption={card.opens ? undefined : card.title}
-			>
+			<Card class="ArtCard" {...action}>
 				<span class="ArtImage">
 					<Picture formats={['avif']} fallbackFormat="webp" src={card.image} alt={card.alt} widths={layout === 'large' ? [500, 800, 1100, 1400] : [400, 700]} sizes={sizes} />
 				</span>
@@ -40,9 +45,10 @@ const cards = await Promise.all(
 				<span class="ArtTitle">{card.title}</span>
 				{card.detail && <span class="ArtDetail">{card.detail}</span>}
 				{card.more && <span class="ArtMore">{card.more}</span>}
-			</button>
+			</Card>
 		</li>
-	))}
+		);
+	})}
 </ul>
 
 <style>
@@ -84,6 +90,7 @@ const cards = await Promise.all(
 
 	.ArtCard {
 		position: relative;
+		box-sizing: border-box;
 		display: flex;
 		flex: 1;
 		flex-direction: column;
@@ -93,7 +100,9 @@ const cards = await Promise.all(
 		border-radius: 14px;
 		background: #fff;
 		font: inherit;
+		color: inherit;
 		text-align: left;
+		text-decoration: none;
 		cursor: zoom-in;
 		transform: rotate(-0.8deg);
 		transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -106,7 +115,7 @@ const cards = await Promise.all(
 		transform: rotate(0);
 	}
 
-	.ArtCard[data-details] { cursor: pointer; }
+	.ArtCard[data-details], a.ArtCard { cursor: pointer; }
 
 	/* The strip of tape */
 	.ArtCard::before {
