@@ -137,6 +137,13 @@ import { brandMarks, hero, illustrations, murals, spaces } from '../data/work';
 		.WorkSection { padding-block: 60px 70px; }
 	}
 
+	/* The floating bar is in the logo's row, so a jump puts the section's own top at
+	   the top of the screen and nothing from the section before shows behind the logo. */
+	@media screen and (min-width: 1024px) {
+		.WorkSection { padding-top: 120px; scroll-margin-top: 0; }
+		#murals { padding-top: 60px; scroll-margin-top: 60px; }
+	}
+
 	/* Phones have a smaller logo, so the section bar sits higher. */
 	@media screen and (max-width: 640px) {
 		.WorkSection { scroll-margin-top: 76px; }

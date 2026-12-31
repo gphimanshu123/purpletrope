@@ -1,5 +1,6 @@
 ---
-// Section tabs for the long Work page. They stay below the logo while scrolling,
+// Section tabs for the long Work page. While scrolling they stay in the logo's row
+// on large screens and below the logo on smaller ones,
 // mark the section on screen and jump straight to the one that is clicked.
 const tabs = [
 	{ id: 'murals', label: 'Murals & Spatial Art', short: 'Murals' },
@@ -89,6 +90,20 @@ const tabs = [
 	.WorkNav a[aria-current] { background: #652b75; color: #fff; }
 
 	.WorkNavShort { display: none; }
+
+	/* Large screens have room beside the logo: a floating pill, only as wide as the
+	   tabs, level with the middle of the logo. */
+	@media screen and (min-width: 1024px) {
+		.WorkNav {
+			top: 32px;
+			width: fit-content;
+			margin: 24px auto 0;
+			border: 3px solid #000;
+			border-radius: 999px;
+		}
+
+		.WorkNav ul { flex-wrap: nowrap; padding: 6px 8px; }
+	}
 
 	@media screen and (max-width: 1279px) {
 		.WorkNavLong { display: none; }
